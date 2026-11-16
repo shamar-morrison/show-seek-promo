@@ -10,7 +10,7 @@ export function PosterPlaceholder({ kind, className = "" }: { kind?: string | nu
   return (
     <div
       aria-hidden
-      className={`flex aspect-[2/3] items-center justify-center bg-[linear-gradient(160deg,rgb(229_75_249/0.18),#242424_55%,#1c1c1c)] ring-1 ring-white/10 ring-inset ${className}`}
+      className={`flex aspect-[2/3] items-center justify-center bg-[linear-gradient(160deg,rgb(229_9_20/0.18),#242424_55%,#1c1c1c)] ring-1 ring-white/10 ring-inset ${className}`}
     >
       <HugeiconsIcon icon={icon} size={22} strokeWidth={1.6} className="text-fg/45" />
     </div>
