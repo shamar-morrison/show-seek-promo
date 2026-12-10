@@ -3,8 +3,6 @@ export const links = {
   x: "https://x.com/theavgcoder",
   xHandle: "@theavgcoder",
   email: "shamar.morrison2000@gmail.com",
-  privacy: "https://privacy-policies-psi.vercel.app/show-seek/privacy",
-  terms: "https://privacy-policies-psi.vercel.app/show-seek/terms",
 };
 
 // Root-relative so they work from every page, not just the homepage.

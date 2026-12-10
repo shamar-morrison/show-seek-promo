@@ -12,6 +12,8 @@ import { WatchIndex } from "./pages/WatchIndex";
 import { ComparePage } from "./pages/ComparePage";
 import { COMPARE_PATH } from "./compare/tvTimeAlternatives";
 import { WatchOrderPage } from "./pages/WatchOrderPage";
+import { LegalPage } from "./pages/LegalPage";
+import { legalDocs } from "./legal";
 import { watchOrders, watchPath } from "./watch";
 import { guidesIndexPath, pageForPath, watchIndexPath } from "./routes";
 
@@ -56,6 +58,9 @@ export default function App() {
           <Route path={watchIndexPath} element={<WatchIndex />} />
           {watchOrders.map((o) => (
             <Route key={o.slug} path={watchPath(o.slug)} element={<WatchOrderPage order={o} />} />
+          ))}
+          {legalDocs.map((d) => (
+            <Route key={d.path} path={d.path} element={<LegalPage doc={d} />} />
           ))}
           <Route path="*" element={<NotFound />} />
         </Routes>

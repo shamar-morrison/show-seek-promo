@@ -7,6 +7,7 @@ import { Logo } from "../components/Logo";
 import { ExternalLink } from "../components/ExternalLink";
 import { guidePath, guides } from "../guides";
 import { watchOrders, watchPath } from "../watch";
+import { privacyPolicy, termsOfService } from "../legal";
 
 const heading = "text-sm font-semibold text-fg";
 
@@ -122,14 +123,14 @@ export function Footer() {
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <ExternalLink href={links.privacy} className="transition-colors hover:text-fg">
+              <Link to={privacyPolicy.path} className="transition-colors hover:text-fg">
                 Privacy Policy
-              </ExternalLink>
+              </Link>
             </li>
             <li>
-              <ExternalLink href={links.terms} className="transition-colors hover:text-fg">
+              <Link to={termsOfService.path} className="transition-colors hover:text-fg">
                 Terms of Service
-              </ExternalLink>
+              </Link>
             </li>
             <li>
               <a href={`mailto:${links.email}`} className="transition-colors hover:text-fg">

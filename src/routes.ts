@@ -4,6 +4,7 @@ import { resolveEntry, watchOrders, watchPath, type WatchOrder } from "./watch";
 import { guidePath, guides, type Guide } from "./guides";
 import { absoluteUrl, breadcrumbLd, faqPageLd, howToLd, type PageMeta } from "./seo";
 import { links } from "./content";
+import { legalDocs, type LegalDoc } from "./legal";
 
 // Every prerendered page and its <head>. scripts/prerender.mjs renders each path to static HTML and builds the
 // sitemap from this list; App.tsx sets document.title from it on client-side navigation.
@@ -142,6 +143,22 @@ const tvTimeAlternatives: PageMeta = {
   ],
 };
 
+function legalMeta(doc: LegalDoc): PageMeta {
+  return {
+    path: doc.path,
+    file: doc.file,
+    title: doc.title,
+    description: doc.description,
+    updated: doc.updated,
+    jsonLd: [
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: doc.label, path: doc.path },
+      ]),
+    ],
+  };
+}
+
 export const pages: PageMeta[] = [
   home,
   guidesIndex,
@@ -149,6 +166,7 @@ export const pages: PageMeta[] = [
   tvTimeAlternatives,
   watchIndex,
   ...watchOrders.map(watchOrderMeta),
+  ...legalDocs.map(legalMeta),
 ];
 
 export const pageForPath = (pathname: string) => {
