@@ -113,7 +113,7 @@ Pushing to `main` also deploys: Workers Builds runs `npm run build` and `npx wra
 Google Analytics (`src/analytics.ts`) runs only when `VITE_GA_MEASUREMENT_ID` is set at build time. It is set in Cloudflare under the Worker's **Settings → Build → Build variables and secrets**, not under the runtime variables, which a site without Worker code never sees. Local builds don't have it and measure nothing.
 
 - **Page views** are sent by `PageView` in `src/App.tsx`. Keep "Page changes based on browser history events" off in the web stream's enhanced measurement, or client-side navigation counts twice.
-- **Clicks:** `DownloadLink` sends `google_play_click`, and `ReviewLink` sends `review_click`. Both carry `button_location` and `visit_source` (from `utm_source`, or `none`). Don't call that parameter `campaign_source`: Google reserves it, and it would overwrite the visit's source.
+- **Clicks:** `DownloadLink` sends `play_store_click`, and `ReviewLink` sends `review_click`. Both carry `button_location` and `visit_source` (from `utm_source`, or `none`). Don't call that parameter `campaign_source`: Google reserves it, and it would overwrite the visit's source. Event names can't begin with `google_`, `ga_` or `firebase_` either.
 - **Installs:** a download link gets a `referrer` with the visit's source when it is opened, which the app's Google Analytics reads after an install.
 - **Not measured:** visitors from the EU, EEA, UK and Switzerland, and those whose country Cloudflare doesn't know. They get no Google script and no cookies, so there is no cookie banner. Keep the "This website" section of `src/legal/privacy.tsx` in line with any change here.
 - **Short links:** `/tiktok`, `/instagram` and `/youtube` in `public/_redirects`.

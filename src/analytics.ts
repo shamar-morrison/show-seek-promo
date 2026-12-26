@@ -113,8 +113,9 @@ export function trackPage(path: string, title: string) {
 
 const visitSource = () => visit.utm_source ?? "none";
 
+/** Google refuses event names that begin with "google_", "ga_" or "firebase_". */
 export const trackDownload = (place: ClickPlace) =>
-  whenOn(() => gtag("event", "google_play_click", { button_location: place, visit_source: visitSource() }));
+  whenOn(() => gtag("event", "play_store_click", { button_location: place, visit_source: visitSource() }));
 
 export const trackReview = () =>
   whenOn(() => gtag("event", "review_click", { button_location: "reviews", visit_source: visitSource() }));
