@@ -64,22 +64,22 @@ function readVisit() {
     if (value && /^[\w.-]{1,40}$/.test(value)) landing[key] = value;
   }
   if (!landing.utm_source) landing = {};
-  try {
-    visit = landing.utm_source ? landing : JSON.parse(sessionStorage.getItem(STORED) ?? "{}");
-  } catch {
-    // Storage can be blocked. Then the source is known on this page only.
-  }
+  visit = landing;
   // The site itself uses no query. Left in the address, it would make a jump to /#faq load (and count) the page again,
   // and a copied link would pass this visit's source on to other people.
   if (location.search) history.replaceState(history.state, "", location.pathname + location.hash);
 }
 
-/** The menu loads pages anew, which forgets everything, so the source is kept while the tab is open. */
-function storeVisit() {
+/**
+ * The menu loads pages anew, which forgets everything, so the source is kept while the tab is open.
+ * Only once the visit may be measured: elsewhere the storage isn't even read.
+ */
+function keepVisit() {
   try {
     if (landing.utm_source) sessionStorage.setItem(STORED, JSON.stringify(landing));
+    else visit = JSON.parse(sessionStorage.getItem(STORED) ?? "{}");
   } catch {
-    // See above.
+    // Storage can be blocked. Then the source is known on this page only.
   }
 }
 
@@ -127,7 +127,7 @@ export async function startAnalytics() {
   const measured = await mayMeasure().catch(() => false);
   state = measured ? "on" : "off";
   if (measured) {
-    storeVisit();
+    keepVisit();
     gtag("js", new Date());
     gtag("set", { allow_google_signals: false, allow_ad_personalization_signals: false });
     // The app reports page views itself, once it has set the title.
