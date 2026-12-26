@@ -2,10 +2,13 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { startAnalytics } from "./analytics";
 import "./index.css";
 
 // ScrollToHash owns the scroll position; browser restoration would race it on reload.
 history.scrollRestoration = "manual";
+
+void startAnalytics();
 
 const container = document.getElementById("root")!;
 const app = (

@@ -5,6 +5,7 @@ import { links } from "../content";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { ExternalLink } from "../components/ExternalLink";
 import { FaqList } from "../components/FaqList";
+import { DownloadLink } from "../components/PlayStoreLinks";
 import { Download } from "../sections/Download";
 import { formatDate, pageHeading, prose, sectionHeading as h2 } from "../styles";
 
@@ -56,6 +57,8 @@ function PlatformCell({ has }: { has: boolean }) {
     </span>
   );
 }
+
+const appLink = "text-sm font-semibold text-accent hover:underline";
 
 const columns: { key: "tvTime" | "ratingsLists" | "trakt" | "stremio"; label: string }[] = [
   { key: "tvTime", label: "TV Time import" },
@@ -201,12 +204,15 @@ export function ComparePage() {
                   <h3 className="font-display text-xl font-bold tracking-tight">{app.name}</h3>
                   <span className="text-sm text-muted">{app.platforms}</span>
                   <span className="mt-2 sm:mt-auto">
-                    <ExternalLink
-                      href={app.isShowSeek ? links.playStore : app.url}
-                      className="text-sm font-semibold text-accent hover:underline"
-                    >
-                      {app.isShowSeek ? "On Google Play →" : `Visit ${app.name} →`}
-                    </ExternalLink>
+                    {app.isShowSeek ? (
+                      <DownloadLink place="compare" className={appLink}>
+                        On Google Play →
+                      </DownloadLink>
+                    ) : (
+                      <ExternalLink href={app.url} className={appLink}>
+                        {`Visit ${app.name} →`}
+                      </ExternalLink>
+                    )}
                   </span>
                 </div>
                 <div className="space-y-2 leading-relaxed">

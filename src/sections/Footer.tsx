@@ -5,6 +5,7 @@ import { NewTwitterIcon } from "@hugeicons/core-free-icons";
 import { links, navItems } from "../content";
 import { Logo } from "../components/Logo";
 import { ExternalLink } from "../components/ExternalLink";
+import { DownloadLink } from "../components/PlayStoreLinks";
 import { guidePath, guides } from "../guides";
 import { watchOrders, watchPath } from "../watch";
 import { privacyPolicy, termsOfService } from "../legal";
@@ -91,9 +92,9 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <ExternalLink href={links.playStore} className={linkClass}>
+              <DownloadLink place="footer" className={linkClass}>
                 Google Play listing
-              </ExternalLink>
+              </DownloadLink>
             </li>
           </ul>
         </div>

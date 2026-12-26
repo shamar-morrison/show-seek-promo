@@ -157,7 +157,7 @@ export function WatchOrderPage({ order }: { order: WatchOrder }) {
           </h2>
           <p className="mt-3 leading-relaxed text-muted">{order.cta}</p>
           <div className="mt-6">
-            <GooglePlayButton />
+            <GooglePlayButton place="watch_order" />
           </div>
         </section>
 

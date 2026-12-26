@@ -1,20 +1,20 @@
 import { Tooltip } from "@base-ui/react/tooltip";
 import googlePlayBadge from "../assets/badges/google-play.webp";
 import appStoreBadge from "../assets/badges/app-store.svg";
-import { links } from "../content";
-import { ExternalLink } from "./ExternalLink";
+import type { ClickPlace } from "../analytics";
+import { DownloadLink } from "./PlayStoreLinks";
 
 // Official store artwork; both rendered at the same height per brand guidelines.
 const badgeHeight = "h-12 sm:h-14 w-auto";
 
-export function GooglePlayButton() {
+export function GooglePlayButton({ place }: { place: ClickPlace }) {
   return (
-    <ExternalLink
-      href={links.playStore}
+    <DownloadLink
+      place={place}
       className="rounded-[10px] transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 active:scale-[0.98]"
     >
       <img src={googlePlayBadge} alt="Get it on Google Play" width={564} height={168} className={badgeHeight} />
-    </ExternalLink>
+    </DownloadLink>
   );
 }
 
@@ -43,10 +43,10 @@ export function AppStoreComingSoon() {
   );
 }
 
-export function StoreButtons({ className = "" }: { className?: string }) {
+export function StoreButtons({ place, className = "" }: { place: ClickPlace; className?: string }) {
   return (
     <div className={`flex flex-wrap items-start gap-3 ${className}`}>
-      <GooglePlayButton />
+      <GooglePlayButton place={place} />
       <AppStoreComingSoon />
     </div>
   );

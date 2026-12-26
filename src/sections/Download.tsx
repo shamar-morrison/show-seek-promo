@@ -35,7 +35,7 @@ export function Download() {
         <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-fg/80">
           Free on Android. Bring your history from Trakt, IMDb, Simkl, Showly, TV Time and more.
         </p>
-        <StoreButtons className="mt-10 justify-center" />
+        <StoreButtons place="bottom_cta" className="mt-10 justify-center" />
       </Reveal>
     </section>
   );
