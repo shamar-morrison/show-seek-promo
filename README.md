@@ -117,7 +117,7 @@ Google Analytics (`src/analytics.ts`) runs only when `VITE_GA_MEASUREMENT_ID` is
 - **Installs:** a download link gets a `referrer` with the visit's source when it is opened, which the app's Google Analytics reads after an install.
 - **Play Store app:** on Android, `src/play-store.ts` opens these links in the Play Store app. Browsers inside other apps keep the web page unless they are known to open apps. TikTok's refuses every way out: links to the Play Store, to Chrome, and even the one on Google's own page (tested on a phone in December 2026).
 - **Not measured:** visitors from the EU, EEA, UK and Switzerland, and those whose country Cloudflare doesn't know. They get no Google script and no cookies, so there is no cookie banner. Keep the "This website" section of `src/legal/privacy.tsx` in line with any change here.
-- **Short links:** `/tiktok`, `/instagram` and `/youtube` in `public/_redirects`.
+- **Short links:** `/tiktok`, `/instagram` and `/youtube` (Plot Addict) and `/fright-clerk` (The Fright Clerk on TikTok) in `public/_redirects`. The campaign tells the accounts apart and has to match the brand's code in Social Studio.
 - **Checking:** open the site with `?ga_debug=1` to see that page's events in Google's DebugView.
 
 ## Credits
