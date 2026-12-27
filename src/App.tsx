@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Tooltip } from "@base-ui/react/tooltip";
+import { trackPage } from "./analytics";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./sections/Footer";
 import { Home } from "./pages/Home";
@@ -31,12 +32,16 @@ function ScrollToHash() {
   return null;
 }
 
-/** The static <head> is written per page at build time; this only keeps the tab title right after client-side navigation. */
-function DocumentTitle() {
+/**
+ * The static <head> is written per page at build time; this keeps the tab title right after client-side navigation.
+ * Each page view is counted here too, so that it goes out with its own title.
+ */
+function PageView() {
   const { pathname } = useLocation();
   useEffect(() => {
     const page = pageForPath(pathname);
     if (page) document.title = page.title;
+    trackPage(page?.path ?? pathname, page?.title ?? "Page not found");
   }, [pathname]);
   return null;
 }
@@ -45,7 +50,7 @@ export default function App() {
   return (
     <Tooltip.Provider delay={150}>
       <ScrollToHash />
-      <DocumentTitle />
+      <PageView />
       <Navbar />
       <main>
         <Routes>

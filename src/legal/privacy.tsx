@@ -9,13 +9,14 @@ export const privacyPolicy: LegalDoc = {
   description:
     "How ShowSeek collects, uses, stores and shares your data: account details, lists, ratings and reminders, the services involved, and how to delete your account.",
   h1: "Privacy Policy",
-  updated: "2025-12-09",
+  updated: "2026-12-26",
   intro: (
     <>
       <p>
         ShowSeek (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This
         Privacy Policy explains how we collect, use, store, and share information when you use our ShowSeek mobile
-        application (&quot;App&quot;).
+        application (&quot;App&quot;). Our website, show-seek.app, is covered in{" "}
+        <a href="#website">a section of its own</a>.
       </p>
       <p>By using ShowSeek, you agree to the collection and use of information in accordance with this policy.</p>
     </>
@@ -190,6 +191,62 @@ export const privacyPolicy: LegalDoc = {
           <p>
             <strong>Legal Disclosure:</strong> We may disclose your information if required by law or in response to
             valid legal requests from public authorities.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "website",
+      heading: "This website",
+      body: (
+        <>
+          <p>
+            This section covers show-seek.app only. The rest of this policy is about the App. You don&apos;t need an
+            account here, and we don&apos;t ask for your name, email address or any other contact details.
+          </p>
+          <h3>Google Analytics</h3>
+          <p>We use Google Analytics to see how many people visit and what leads them to the App. It collects:</p>
+          <ul>
+            <li>The pages you view, and clicks on our Google Play and review links</li>
+            <li>How you got here, for example from a link on TikTok or from another website</li>
+            <li>Your type of device, browser, language and screen size, and your approximate location, such as the city</li>
+          </ul>
+          <p>
+            Google processes this data for us. We have turned off Google&apos;s advertising features, and we don&apos;t
+            connect website visits to App accounts. Learn{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+              how Google uses this data
+            </a>
+            .
+          </p>
+          <h3>Cookies and similar storage</h3>
+          <ul>
+            <li>
+              <strong>_ga</strong> and <strong>_ga_*</strong>: set by Google Analytics to tell visits apart, and kept
+              for up to two years
+            </li>
+            <li>
+              <strong>visit</strong>: remembers which of our links brought you here, until you close the tab
+            </li>
+          </ul>
+          <h3>Where we don&apos;t measure</h3>
+          <p>
+            Visits from the European Union, the European Economic Area, the United Kingdom and Switzerland are not
+            measured, and none of the storage above is used there. Our hosting provider, Cloudflare, tells the page which
+            country a visit comes from.
+          </p>
+          <h3>The link to Google Play</h3>
+          <p>
+            When a visit is measured, our download links tell Google Play how it reached us, for example &quot;from
+            TikTok&quot;. This helps us see which of our links lead to installs. It doesn&apos;t say who you are.
+          </p>
+          <h3>Your choice</h3>
+          <p>
+            To opt out, block cookies and scripts from Google Analytics in your browser, or install{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+              Google&apos;s opt-out add-on
+            </a>
+            . The website works the same without them.
           </p>
         </>
       ),

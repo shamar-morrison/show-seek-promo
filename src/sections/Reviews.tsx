@@ -1,9 +1,9 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, StarIcon } from "@hugeicons/core-free-icons";
-import { links, reviews, type Review } from "../content";
+import { reviews, type Review } from "../content";
 import googlePlayMark from "../assets/badges/google-play-mark.webp";
 import backdrop from "../assets/backdrops/interstellar.webp";
-import { ExternalLink } from "../components/ExternalLink";
+import { ReviewLink } from "../components/PlayStoreLinks";
 import { Reveal } from "../components/Reveal";
 
 function Stars({ rating }: { rating: number }) {
@@ -26,8 +26,7 @@ function Stars({ rating }: { rating: number }) {
 function ReviewCard({ review, index }: { review: Review; index: number }) {
   return (
     <Reveal index={index % 3} className="mb-4 break-inside-avoid">
-      <ExternalLink
-        href={links.playStore}
+      <ReviewLink
         aria-label={`Read ${review.name}'s review on Google Play`}
         className="block rounded-3xl border border-line bg-surface p-6 transition-[border-color] duration-300 ease-out-expo hover:border-white/25"
       >
@@ -51,7 +50,7 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
           Review from
           <img src={googlePlayMark} alt="Google Play" width={14} height={16} className="h-4 w-auto" />
         </p>
-      </ExternalLink>
+      </ReviewLink>
     </Reveal>
   );
 }
@@ -91,13 +90,12 @@ export function Reviews() {
             ))}
           </div>
           <div className="mt-6 flex justify-center">
-            <ExternalLink
-              href={links.playStore}
+            <ReviewLink
               className="flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5"
             >
               Read all reviews on Google Play
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={2} aria-hidden />
-            </ExternalLink>
+            </ReviewLink>
           </div>
         </div>
       </div>

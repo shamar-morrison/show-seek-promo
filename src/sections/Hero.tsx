@@ -70,7 +70,7 @@ export function Hero() {
             Episode progress, watchlists, ratings and release reminders, across every streaming service you use.
           </p>
           <div className="enter mt-9" style={step(3)}>
-            <StoreButtons />
+            <StoreButtons place="hero" />
           </div>
         </div>
 
