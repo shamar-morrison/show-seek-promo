@@ -5,3 +5,5 @@
 /instagram/ /?utm_source=instagram&utm_medium=social&utm_campaign=plot_addict&utm_content=bio 302
 /youtube /?utm_source=youtube&utm_medium=social&utm_campaign=plot_addict&utm_content=bio 302
 /youtube/ /?utm_source=youtube&utm_medium=social&utm_campaign=plot_addict&utm_content=bio 302
+# Only for /play-test: from a browser, this leads on to the Play Store app.
+/open-play https://play.google.com/store/apps/details?id=app.horizon.showseek&referrer=utm_source%3Dplay-test%26utm_medium%3Dwebsite 302
