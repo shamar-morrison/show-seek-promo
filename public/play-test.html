@@ -16,21 +16,16 @@
   <body>
     <h1>Button test</h1>
     <p>Looking for ShowSeek? <a href="/">Go to show-seek.app</a>.</p>
-    <p>Tap each button, note what opens (the Play Store app, a web page, an error or nothing), then come back here.</p>
-    <a class="button" data-link="intent://WEB#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=FALLBACK;end">Button 1</a>
-    <a class="button" data-link="intent://details?QUERY#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=FALLBACK;end">Button 2</a>
-    <a class="button" data-link="market://details?QUERY">Button 3</a>
-    <a class="button" data-link="intent://WEB#Intent;scheme=https;S.browser_fallback_url=FALLBACK;end">Button 4</a>
-    <a class="button" data-link="https://WEB" target="_blank" rel="noopener">Button 5 (as it is today)</a>
+    <p>Tap each button, note what opens (the Play Store app, Chrome, a web page or a message), then come back here.</p>
+    <a class="button" data-link="intent://show-seek.app/open-play#Intent;scheme=https;package=com.android.chrome;end">Button 6</a>
+    <a class="button" data-link="intent://show-seek.app/#Intent;scheme=https;package=com.android.chrome;end">Button 7</a>
+    <a class="button" data-link="intent://show-seek.app/open-play#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end">Button 8</a>
+    <a class="button" data-link="googlechrome://navigate?url=https://show-seek.app/open-play">Button 9</a>
+    <p>Button 5 opens Google's page. There, tap "See in Play Store app".</p>
+    <a class="button" data-link="https://play.google.com/store/apps/details?id=app.horizon.showseek">Button 5</a>
     <p id="browser"></p>
     <script>
-      const query = "id=app.horizon.showseek&referrer=" + encodeURIComponent("utm_source=play-test&utm_medium=website");
-      const web = "play.google.com/store/apps/details?" + query;
-      for (const a of document.querySelectorAll("[data-link]"))
-        a.href = a.dataset.link
-          .replace("WEB", () => web)
-          .replace("QUERY", () => query)
-          .replace("FALLBACK", () => encodeURIComponent("https://" + web));
+      for (const a of document.querySelectorAll("[data-link]")) a.href = a.dataset.link;
       document.getElementById("browser").textContent = "This browser: " + navigator.userAgent;
     </script>
   </body>
