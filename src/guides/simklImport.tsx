@@ -22,7 +22,7 @@ export const simklImport: Guide = {
   h1: "Move your Simkl history to ShowSeek.",
   intro:
     "Switching from Simkl doesn't mean marking hundreds of episodes as watched all over again. Simkl lets you download a backup of your whole library, and ShowSeek imports it directly: TV shows, anime and movies, with the dates you watched them, your ratings and your watchlist. It takes a few minutes, and your Simkl statuses land in the matching ShowSeek lists.",
-  updated: "2026-11-12",
+  updated: "2026-12-28",
   stepsHeading: "How to import Simkl into ShowSeek in 5 steps",
   steps: [
     {
@@ -81,6 +81,10 @@ export const simklImport: Guide = {
               Episodes you marked as "I don't remember" get the last date you watched that show.
             </li>
             <li>
+              <strong>Your repeat watches.</strong> Episodes your backup records more than once come across as rewatches,
+              each with its own date.
+            </li>
+            <li>
               <strong>Your ratings</strong> for shows, anime and movies, on the same 1 to 10 scale.
             </li>
             <li>
@@ -103,9 +107,8 @@ export const simklImport: Guide = {
             before you start.
           </p>
           <p>
-            Not imported: episode ratings, dropped movies, and repeat watches of the same episode (ShowSeek keeps the
-            latest). Anything already in your ShowSeek library stays as it is, and your Simkl login is never sent to
-            ShowSeek: the backup is read on your phone.
+            Not imported: episode ratings and dropped movies. Nothing you already track in ShowSeek is removed, and your
+            Simkl login is never sent to ShowSeek: the backup is read on your phone.
           </p>
         </>
       ),
@@ -179,7 +182,7 @@ export const simklImport: Guide = {
     },
     {
       q: "Will importing from Simkl overwrite what I already track in ShowSeek?",
-      a: "No. Episodes, movies and ratings already in ShowSeek are left alone. The import only adds what's missing.",
+      a: "No. Nothing is removed, and movies and ratings already in ShowSeek are left alone. If your backup has more watches of an episode, they're added as rewatches and the episode takes its dates from the backup.",
     },
     {
       q: "Where do my Simkl statuses go in ShowSeek?",

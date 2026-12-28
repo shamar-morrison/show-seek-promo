@@ -40,6 +40,7 @@ src/
   content.ts        # homepage copy, links and reviews
   faq.ts            # homepage FAQ (also emitted as FAQPage JSON-LD)
   guides/           # one data file per guide, registered in guides/index.ts
+  i18n/             # languages, English messages, and one file per translated language
   watch/            # watch-order pages: orders/ (one file per franchise), tmdb.json snapshot, helpers
   routes.ts         # every prerendered page: path, output file, <head> and JSON-LD
   seo.ts            # site URL and JSON-LD helpers
@@ -55,11 +56,21 @@ scripts/            # prerender step and image optimization scripts (sharp)
 public/             # favicon, OG image, robots.txt
 ```
 
-Most homepage text changes (links, reviews) happen in `src/content.ts`.
+Homepage text is in `src/i18n/en.ts`; links and reviews are in `src/content.ts`.
 
 ## Guides
 
 To add a guide, create a `Guide` in `src/guides/` and add it to the list in `src/guides/index.ts`. Its route, prerendered page, `<head>`, JSON-LD, sitemap entry, footer link and `/guides` card follow from that. Set `guide` on the matching card in `src/sections/Imports.tsx` to link it from the homepage. When you change a guide's content, bump its `updated` date so the sitemap's `lastmod` tells search engines to recrawl it.
+
+## Translations
+
+The homepage and the TV Time guide also exist in Spanish, Brazilian Portuguese, French, German and Italian, as prerendered static pages (`/es`, `/es/guias/importar-tv-time` and so on). Everything else is English only.
+
+- `src/i18n/locales.ts` is the table of languages and URLs. hreflang, the sitemap, the language switcher and the marks on links to English pages all come from it.
+- `src/i18n/en.ts` holds the English copy of the homepage and shared layout. `src/i18n/locales/<code>.tsx` holds everything for one language, including its guide, and loads only on that language's pages.
+- Button names quoted from the app are in the `ui` block at the top of each language's file. Keep them equal to the app's own strings (show-seek: `src/i18n/locales/`).
+- Link with `SiteLink` in shared components: it adds "(en inglés)" and the like when the target has no translation.
+- Bump `updated` in the language's file when its copy changes. When the English guide's facts change, change all five translations too.
 
 ## Watch orders
 

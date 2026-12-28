@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon } from "@hugeicons/core-free-icons";
 import type { Faq } from "../seo";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Native <details> keeps every answer in the server-rendered HTML (crawlers read collapsed text) and needs no JS.
@@ -25,9 +25,9 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
           <div className="-mt-2 pb-6 leading-relaxed text-muted">
             <p>{f.a}</p>
             {f.link && (
-              <Link to={f.link.href} className="mt-3 inline-block font-semibold text-accent hover:underline">
+              <SiteLink to={f.link.href} className="mt-3 inline-block font-semibold text-accent hover:underline">
                 {f.link.label} →
-              </Link>
+              </SiteLink>
             )}
           </div>
         </details>

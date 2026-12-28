@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocale } from "../i18n/context";
 import { ImdbLogo, ShowlyLogo, SimklLogo, StremioLogo, TraktLogo, TvTimeLogo } from "./BrandLogos";
 
 export type Brand = "trakt" | "imdb" | "simkl" | "showly" | "tvtime" | "stremio";
@@ -42,10 +43,11 @@ export const brandName = (brand: Brand) => tiles[brand].name;
 
 /** A service's mark on its brand-colored tile, labelled for screen readers. */
 export function BrandTile({ brand, size = "lg" }: { brand: Brand; size?: "md" | "lg" }) {
+  const { messages } = useLocale();
   const { name, tile, logo } = tiles[brand];
   const box = size === "lg" ? "size-16 rounded-2xl" : "size-12 rounded-xl";
   return (
-    <span role="img" aria-label={`${name} logo`} className={`flex shrink-0 items-center justify-center ${box} ${tile}`}>
+    <span role="img" aria-label={messages.guide.logo(name)} className={`flex shrink-0 items-center justify-center ${box} ${tile}`}>
       {logo(size)}
     </span>
   );

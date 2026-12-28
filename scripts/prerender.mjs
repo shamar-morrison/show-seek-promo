@@ -36,6 +36,7 @@ function withHead(html, page) {
   const title = escapeAttr(page.title);
   const ogDescription = escapeAttr(page.ogDescription ?? page.description);
   const tags = [
+    [/<html lang="[^"]*">/, `<html lang="${page.lang ?? "en"}">`, "<html lang>"],
     [/<title>[^<]*<\/title>/, `<title>${title}</title>`, "<title>"],
     [/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeAttr(page.description)}" />`, "meta description"],
     [/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, "canonical link"],
@@ -44,8 +45,12 @@ function withHead(html, page) {
     [/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${ogDescription}" />`, "og:description"],
   ];
   for (const [pattern, replacement, label] of tags) html = replaceOnce(html, pattern, replacement, label);
+  // The same list on every version of a page, so the links are always reciprocal.
+  const alternates = (page.alternates ?? [])
+    .map((a) => `    <link rel="alternate" hreflang="${a.hreflang}" href="${SITE_URL}${a.path}" />\n`)
+    .join("");
   const jsonLd = page.jsonLd.map((d) => `    ${jsonLdTag(d)}\n`).join("");
-  return replaceOnce(html, /\n\s*<\/head>/, `\n${jsonLd}  </head>`, "</head>");
+  return replaceOnce(html, /\n\s*<\/head>/, `\n${alternates}${jsonLd}  </head>`, "</head>");
 }
 
 async function writePage(file, html) {

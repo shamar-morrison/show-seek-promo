@@ -53,7 +53,7 @@ export const tvTimeImport: Guide = {
   h1: "Import your TV Time data into ShowSeek.",
   intro:
     "TV Time shut down in July 2026. If you saved an export before it closed, your years of watched episodes, ratings and lists aren't lost. ShowSeek imports TV Time exports directly on Android, from all four of the tools people used to save their data, so you can pick up exactly where you left off without creating a Trakt account first.",
-  updated: "2026-11-12",
+  updated: "2026-12-28",
   stepsHeading: "How to import TV Time data in 5 steps",
   steps: [
     {
@@ -124,14 +124,19 @@ export const tvTimeImport: Guide = {
             <li>
               <strong>Show and movie ratings,</strong> when your export includes them.
             </li>
+            <li>
+              <strong>Repeat watches.</strong> If your export records an episode or movie more than once, as the GDPR data
+              request does, the extra watches come across as rewatches with their own dates. For an episode with a very long
+              history, ShowSeek keeps the most recent ones.
+            </li>
           </ul>
           <p>
-            Two things don't carry over: ratings on individual episodes, and repeat watches of the same episode (ShowSeek
-            keeps the most recent one).
+            One thing doesn't carry over: ratings on individual episodes.
           </p>
           <p>
-            Already using ShowSeek? The import won't touch what you've tracked so far. Episodes, movies and ratings that
-            are already in your library stay exactly as they are.
+            Already using ShowSeek? Nothing you've tracked is removed, and movies and ratings already in your library stay
+            as they are. If your export has more watches of an episode than ShowSeek does, the missing ones are added as
+            rewatches and the episode takes its dates from the export.
           </p>
           <p>
             Your export is read on your phone, and only your viewing data is sent to ShowSeek. Your TV Time login and
@@ -208,7 +213,8 @@ export const tvTimeImport: Guide = {
         <>
           <p>
             ShowSeek covers the TV Time habits people miss most. Your <strong>watch progress</strong> shows the next
-            episode for every series you follow. <strong>Release reminders</strong> tell you on air day, or the day
+            episode for every series you follow, and follows along when you <strong>rewatch</strong> a season or a whole
+            show. <strong>Release reminders</strong> tell you on air day, or the day
             before, when a new episode drops. Your <strong>watch lists</strong> sort everything into what you're
             watching, what's next and what you've finished.
           </p>
@@ -236,11 +242,11 @@ export const tvTimeImport: Guide = {
     },
     {
       q: "Will a TV Time import overwrite what I already track in ShowSeek?",
-      a: "No. Anything already in your ShowSeek library, including watched episodes, movies and ratings, is left as it is. The import only adds what's missing.",
+      a: "No. Nothing is removed, and movies and ratings already in ShowSeek are left as they are. If your export has more watches of an episode, they're added as rewatches and the episode takes its dates from the export.",
     },
     {
-      q: "Are TV Time episode ratings and rewatches imported?",
-      a: "Show and movie ratings are imported when your export includes them. Episode ratings aren't, and for episodes you watched more than once, ShowSeek keeps the most recent watch.",
+      q: "Are TV Time ratings and rewatches imported?",
+      a: "Show and movie ratings are imported when your export includes them. Episode ratings aren't. Repeat watches are imported as rewatches when your export records them, as the GDPR data request does.",
     },
     {
       q: "How long does it take to import TV Time data?",

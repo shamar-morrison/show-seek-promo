@@ -18,7 +18,7 @@ export const stremioSync: Guide = {
   h1: "Sync your Stremio watch history to ShowSeek.",
   intro:
     "Stremio is where you watch. ShowSeek is where you keep track. The ShowSeek add-on connects the two directly, so every movie and episode you finish in Stremio is marked as watched in ShowSeek on its own, anime included. It's scrobbling without Trakt: no Trakt account and no third service in the middle holding your history.",
-  updated: "2026-11-11",
+  updated: "2026-12-28",
   stepsHeading: "How to connect Stremio to ShowSeek in 5 steps",
   steps: [
     {
@@ -65,6 +65,10 @@ export const stremioSync: Guide = {
             Once the add-on is installed, Stremio lets ShowSeek know whenever you play something. When you finish it,
             ShowSeek marks it as watched, the same as if you'd tapped it yourself. Your episode progress moves on and
             your auto-add and auto-remove list settings apply as usual.
+          </p>
+          <p>
+            <strong>Watching something again?</strong> Start a rewatch of the season or show in ShowSeek, and the episodes you
+            finish in Stremio are logged as rewatches.
           </p>
           <p>
             <strong>What counts as finished?</strong> Either the video plays to the end, or you close it after watching

@@ -12,7 +12,6 @@ export const navItems = [
   { label: "Guides", href: "/guides" },
   { label: "Watch orders", href: "/watch" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Download", href: "/#download" },
 ];
 
 const avatars = import.meta.glob<string>("./assets/avatars/*.webp", { eager: true, import: "default" });

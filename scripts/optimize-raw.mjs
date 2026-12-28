@@ -6,7 +6,10 @@ const raw = "images/raw";
 const out = "src/assets";
 for (const d of ["badges", "avatars", "posters"]) mkdirSync(`${out}/${d}`, { recursive: true });
 
-await sharp(`${raw}/badges/google-play.png`).trim().webp({ quality: 92 }).toFile(`${out}/badges/google-play.webp`);
+// The English badge, then Google's official translations of it (google-play-es.png and so on).
+for (const f of readdirSync(`${raw}/badges`).filter((f) => /^google-play.*\.png$/.test(f))) {
+  await sharp(`${raw}/badges/${f}`).trim().webp({ quality: 92 }).toFile(`${out}/badges/${f.replace(/\.png$/, ".webp")}`);
+}
 // Google Play mark, cropped from the official badge; its black backdrop is keyed out into alpha.
 {
   const { data, info } = await sharp(`${raw}/badges/google-play.png`)

@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { NewTwitterIcon } from "@hugeicons/core-free-icons";
-import { links, navItems } from "../content";
+import { links } from "../content";
 import { Logo } from "../components/Logo";
 import { ExternalLink } from "../components/ExternalLink";
+import { LanguageLinks } from "../components/LanguageSwitcher";
+import { SiteLink } from "../components/SiteLink";
 import { DownloadLink } from "../components/PlayStoreLinks";
 import { guidePath, guides } from "../guides";
+import { useLocale } from "../i18n/context";
 import { watchOrders, watchPath } from "../watch";
 import { privacyPolicy, termsOfService } from "../legal";
 
@@ -20,6 +22,8 @@ const footerWatchOrders = [
 const linkClass = "text-sm text-muted transition-colors hover:text-fg";
 
 export function Footer() {
+  const { locale, messages } = useLocale();
+  const { nav, footer } = messages;
   // Starts at the build year to match the prerendered HTML, then corrects itself if a new year has begun since.
   const [year, setYear] = useState(__BUILD_YEAR__);
   useEffect(() => setYear(new Date().getFullYear()), []);
@@ -30,14 +34,14 @@ export function Footer() {
         <div className="max-w-xs">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            The movie and TV tracker for keeping up with everything you watch, across every streaming service.
+            {footer.tagline}
           </p>
         </div>
 
         <div>
-          <h3 className={heading}>Product</h3>
+          <h3 className={heading}>{footer.product}</h3>
           <ul className="mt-4 flex flex-col gap-3">
-            {navItems.map((item) => (
+            {[...nav.items, nav.download].map((item) => (
               <li key={item.href}>
                 <a href={item.href} className={linkClass}>
                   {item.label}
@@ -48,64 +52,64 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className={heading}>Guides</h3>
+          <h3 className={heading}>{footer.guides}</h3>
           <ul className="mt-4 flex flex-col gap-3">
             {guides.map((g) => (
               <li key={g.slug}>
-                <Link to={guidePath(g.slug)} className={linkClass}>
-                  {g.label}
-                </Link>
+                <SiteLink to={g.brand === "tvtime" ? locale.guide : guidePath(g.slug)} className={linkClass}>
+                  {footer.guideLabels[g.slug] ?? g.label}
+                </SiteLink>
               </li>
             ))}
             <li>
-              <Link to="/compare/tv-time-alternatives" className={linkClass}>
-                TV Time alternatives
-              </Link>
+              <SiteLink to="/compare/tv-time-alternatives" className={linkClass}>
+                {footer.compare}
+              </SiteLink>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className={heading}>Watch orders</h3>
+          <h3 className={heading}>{footer.watchOrders}</h3>
           <ul className="mt-4 flex flex-col gap-3">
             {footerWatchOrders.map((o) => (
               <li key={o.slug}>
-                <Link to={watchPath(o.slug)} className={linkClass}>
+                <SiteLink to={watchPath(o.slug)} className={linkClass}>
                   {o.name}
-                </Link>
+                </SiteLink>
               </li>
             ))}
             <li>
-              <Link to="/watch" className={`${linkClass} font-semibold`}>
-                All watch orders →
-              </Link>
+              <SiteLink to="/watch" className={`${linkClass} font-semibold`}>
+                {footer.allWatchOrders} →
+              </SiteLink>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className={heading}>Support</h3>
+          <h3 className={heading}>{footer.support}</h3>
           <ul className="mt-4 flex flex-col gap-3">
             <li>
               <a href={`mailto:${links.email}`} className={linkClass}>
-                Email support
+                {footer.emailSupport}
               </a>
             </li>
             <li>
               <DownloadLink place="footer" className={linkClass}>
-                Google Play listing
+                {footer.playListing}
               </DownloadLink>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className={heading}>Social</h3>
+          <h3 className={heading}>{footer.social}</h3>
           <ul className="mt-4 flex flex-col gap-3">
             <li>
               <ExternalLink
                 href={links.x}
-                aria-label="ShowSeek on X"
+                aria-label={footer.onX}
                 className="-m-2 inline-flex rounded-full p-2 text-muted transition-colors hover:text-fg"
               >
                 <HugeiconsIcon icon={NewTwitterIcon} size={20} strokeWidth={1.8} aria-hidden />
@@ -115,27 +119,33 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+          <LanguageLinks />
+        </div>
+      </div>
+
       {/* Legal bar */}
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex flex-col gap-1">
-            <p>&copy; {year} ShowSeek. All rights reserved.</p>
-            <p className="text-xs">Poster artwork via TMDB. ShowSeek is not endorsed or certified by TMDB.</p>
+            <p>&copy; {year} ShowSeek. {footer.rights}</p>
+            <p className="text-xs">{footer.tmdb}</p>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link to={privacyPolicy.path} className="transition-colors hover:text-fg">
-                Privacy Policy
-              </Link>
+              <SiteLink to={privacyPolicy.path} className="transition-colors hover:text-fg">
+                {footer.privacy}
+              </SiteLink>
             </li>
             <li>
-              <Link to={termsOfService.path} className="transition-colors hover:text-fg">
-                Terms of Service
-              </Link>
+              <SiteLink to={termsOfService.path} className="transition-colors hover:text-fg">
+                {footer.terms}
+              </SiteLink>
             </li>
             <li>
               <a href={`mailto:${links.email}`} className="transition-colors hover:text-fg">
-                Contact
+                {footer.contact}
               </a>
             </li>
           </ul>

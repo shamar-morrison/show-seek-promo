@@ -16,7 +16,7 @@ export const traktSync: Guide = {
   h1: "Use your Trakt history in ShowSeek on Android.",
   intro:
     "Trakt keeps a record of everything you've watched. ShowSeek turns that record into something you use every day on your Android phone: what's next in every series, reminders when new episodes air, and lists for what to watch tonight. Connect your Trakt account once and ShowSeek brings in your history, ratings, watchlist, favorites and lists, then keeps them up to date. Rather not connect your account? Import a Trakt export ZIP instead.",
-  updated: "2026-11-11",
+  updated: "2026-12-28",
   stepsHeading: "How to connect Trakt to ShowSeek in 5 steps",
   steps: [
     {
@@ -52,6 +52,10 @@ export const traktSync: Guide = {
             </li>
             <li>
               <strong>Episode progress,</strong> so every show opens on the next episode you haven't seen.
+            </li>
+            <li>
+              <strong>Repeat watches.</strong> Episodes you've played more than once on Trakt come in as rewatches, each with
+              its own date.
             </li>
             <li>
               <strong>Ratings</strong> for your movies and shows.
@@ -154,7 +158,7 @@ export const traktSync: Guide = {
   faqs: [
     {
       q: "Is there a Trakt app for Android?",
-      a: "ShowSeek works as a Trakt app for Android. Connect your Trakt account and it brings in your watch history, episode progress, ratings, watchlist, favorites and lists, then keeps them up to date.",
+      a: "ShowSeek works as a Trakt app for Android. Connect your Trakt account and it brings in your watch history, episode progress, rewatches, ratings, watchlist, favorites and lists, then keeps them up to date.",
     },
     {
       q: "Does ShowSeek change anything on my Trakt account?",
@@ -170,7 +174,7 @@ export const traktSync: Guide = {
     },
     {
       q: "What's included in a Trakt ZIP import?",
-      a: "Every individual play with its date, ratings for movies, shows, seasons and episodes, your watchlist and favorites, and your custom lists.",
+      a: "Every individual play with its date, repeat watches included, ratings for movies, shows, seasons and episodes, your watchlist and favorites, and your custom lists.",
     },
   ],
   related: ["imdb-import", "stremio-sync"],

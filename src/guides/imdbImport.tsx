@@ -22,7 +22,7 @@ export const imdbImport: Guide = {
   h1: "Bring your IMDb ratings and watchlist to ShowSeek.",
   intro:
     "Years of IMDb ratings are worth keeping. IMDb lets you export your ratings, watchlist and lists as CSV files, and ShowSeek imports them directly, so your scores, your watchlist and the lists you've curated come with you. Every title is matched by its IMDb ID rather than by name, so remakes and shows with the same title end up in the right place.",
-  updated: "2026-11-11",
+  updated: "2026-12-28",
   stepsHeading: "How to import IMDb data into ShowSeek in 5 steps",
   steps: [
     {
@@ -137,7 +137,6 @@ export const imdbImport: Guide = {
           <ul>
             <li>People, images and videos saved in your lists.</li>
             <li>Notes you added to list items.</li>
-            <li>Individual episodes saved in your watchlist or lists.</li>
             <li>Rows whose IMDb ID can't be matched to a movie or show.</li>
           </ul>
           <p>
@@ -155,7 +154,7 @@ export const imdbImport: Guide = {
     },
     {
       q: "Can I import my IMDb watchlist into ShowSeek?",
-      a: "Yes. Export your watchlist from IMDb as a CSV file and import it in ShowSeek. Its titles are added to your ShowSeek watchlist.",
+      a: "Yes. Export your watchlist from IMDb as a CSV file and import it in ShowSeek. Its titles, single episodes included, are added to your ShowSeek watchlist.",
     },
     {
       q: "Does ShowSeek import IMDb ratings for TV episodes?",

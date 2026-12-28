@@ -1,4 +1,5 @@
-import { guideBySlug, guidePath, type Guide } from "../guides";
+import { guideBySlug, type Guide } from "../guides";
+import { useLocale } from "../i18n/context";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { guidesIndexPath } from "../routes";
 import { BrandTile } from "../components/BrandTile";
@@ -6,9 +7,11 @@ import { FaqList } from "../components/FaqList";
 import { GuideCards } from "../components/GuideCards";
 import { RichText } from "../components/RichText";
 import { Download } from "../sections/Download";
-import { formatDate, pageHeading, prose, sectionHeading as h2 } from "../styles";
+import { pageHeading, prose, sectionHeading as h2 } from "../styles";
 
-export function GuidePage({ guide }: { guide: Guide }) {
+export function GuidePage({ guide, path }: { guide: Guide; path: string }) {
+  const { locale, messages } = useLocale();
+  const { guide: text } = messages;
   const related = guide.related.map(guideBySlug).filter((g): g is Guide => g !== undefined);
 
   return (
@@ -16,9 +19,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
       <article className="mx-auto max-w-3xl px-4 pt-10 pb-24 sm:px-6 lg:pt-14">
         <Breadcrumbs
           items={[
-            { name: "Home", path: "/" },
-            { name: "Guides", path: guidesIndexPath },
-            { name: guide.label, path: guidePath(guide.slug) },
+            { name: text.home, path: locale.home },
+            ...(text.guides ? [{ name: text.guides, path: guidesIndexPath }] : []),
+            { name: guide.label, path },
           ]}
         />
 
@@ -29,7 +32,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-fg/80">{guide.intro}</p>
           <p className="mt-5 text-sm text-muted">
-            Updated <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
+            {text.updated} <time dateTime={guide.updated}>{text.formatDate(guide.updated)}</time>
           </p>
         </header>
 
@@ -68,7 +71,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
 
         <section aria-labelledby="faq-title" className="mt-16">
           <h2 id="faq-title" className={h2}>
-            Frequently asked questions
+            {messages.faq.heading}
           </h2>
           <div className="mt-6">
             <FaqList faqs={guide.faqs} />
@@ -78,7 +81,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         {related.length > 0 && (
           <section aria-labelledby="related-title" className="mt-16">
             <h2 id="related-title" className={h2}>
-              Keep reading
+              {text.keepReading}
             </h2>
             <div className="mt-6">
               <GuideCards guides={related} headingLevel="h3" />

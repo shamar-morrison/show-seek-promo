@@ -9,6 +9,9 @@ import { NotFound } from "./pages/NotFound";
 import { GuidePage } from "./pages/GuidePage";
 import { GuidesIndex } from "./pages/GuidesIndex";
 import { guidePath, guides } from "./guides";
+import { LocaleProvider, useLocale } from "./i18n/context";
+import { translatedPages } from "./i18n/pages";
+import type { LocalePack } from "./i18n/types";
 import { WatchIndex } from "./pages/WatchIndex";
 import { ComparePage } from "./pages/ComparePage";
 import { COMPARE_PATH } from "./compare/tvTimeAlternatives";
@@ -38,39 +41,49 @@ function ScrollToHash() {
  */
 function PageView() {
   const { pathname } = useLocation();
+  const { pack } = useLocale();
   useEffect(() => {
-    const page = pageForPath(pathname);
+    const page = pageForPath(pathname, pack && translatedPages(pack));
     if (page) document.title = page.title;
     trackPage(page?.path ?? pathname, page?.title ?? "Page not found");
-  }, [pathname]);
+  }, [pathname, pack]);
   return null;
 }
 
-export default function App() {
+/** `pack` is set on translated pages. */
+export default function App({ pack }: { pack?: LocalePack }) {
   return (
-    <Tooltip.Provider delay={150}>
-      <ScrollToHash />
-      <PageView />
-      <Navbar />
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path={guidesIndexPath} element={<GuidesIndex />} />
-          {guides.map((g) => (
-            <Route key={g.slug} path={guidePath(g.slug)} element={<GuidePage guide={g} />} />
-          ))}
-          <Route path={COMPARE_PATH} element={<ComparePage />} />
-          <Route path={watchIndexPath} element={<WatchIndex />} />
-          {watchOrders.map((o) => (
-            <Route key={o.slug} path={watchPath(o.slug)} element={<WatchOrderPage order={o} />} />
-          ))}
-          {legalDocs.map((d) => (
-            <Route key={d.path} path={d.path} element={<LegalPage doc={d} />} />
-          ))}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-    </Tooltip.Provider>
+    <LocaleProvider pack={pack}>
+      <Tooltip.Provider delay={150}>
+        <ScrollToHash />
+        <PageView />
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            {pack && (
+              <>
+                <Route path={pack.locale.home} element={<Home />} />
+                <Route path={pack.locale.guide} element={<GuidePage guide={pack.guide} path={pack.locale.guide} />} />
+              </>
+            )}
+            <Route path={guidesIndexPath} element={<GuidesIndex />} />
+            {guides.map((g) => (
+              <Route key={g.slug} path={guidePath(g.slug)} element={<GuidePage guide={g} path={guidePath(g.slug)} />} />
+            ))}
+            <Route path={COMPARE_PATH} element={<ComparePage />} />
+            <Route path={watchIndexPath} element={<WatchIndex />} />
+            {watchOrders.map((o) => (
+              <Route key={o.slug} path={watchPath(o.slug)} element={<WatchOrderPage order={o} />} />
+            ))}
+            {legalDocs.map((d) => (
+              <Route key={d.path} path={d.path} element={<LegalPage doc={d} />} />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </Tooltip.Provider>
+    </LocaleProvider>
   );
 }

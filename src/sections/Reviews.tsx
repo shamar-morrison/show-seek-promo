@@ -4,11 +4,13 @@ import { reviews, type Review } from "../content";
 import googlePlayMark from "../assets/badges/google-play-mark.webp";
 import backdrop from "../assets/backdrops/interstellar.webp";
 import { ReviewLink } from "../components/PlayStoreLinks";
+import { useLocale } from "../i18n/context";
 import { Reveal } from "../components/Reveal";
 
 function Stars({ rating }: { rating: number }) {
+  const { reviews: text } = useLocale().messages;
   return (
-    <span className="flex gap-0.5 text-[#f5b301]" role="img" aria-label={`Rated ${rating} out of 5 stars`}>
+    <span className="flex gap-0.5 text-[#f5b301]" role="img" aria-label={text.rated(rating)}>
       {Array.from({ length: 5 }, (_, i) => (
         <HugeiconsIcon
           key={i}
@@ -24,10 +26,11 @@ function Stars({ rating }: { rating: number }) {
 }
 
 function ReviewCard({ review, index }: { review: Review; index: number }) {
+  const { reviews: text } = useLocale().messages;
   return (
     <Reveal index={index % 3} className="mb-4 break-inside-avoid">
       <ReviewLink
-        aria-label={`Read ${review.name}'s review on Google Play`}
+        aria-label={text.read(review.name)}
         className="block rounded-3xl border border-line bg-surface p-6 transition-[border-color] duration-300 ease-out-expo hover:border-white/25"
       >
         <div className="flex items-center gap-3">
@@ -45,9 +48,13 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
             <Stars rating={review.rating} />
           </div>
         </div>
-        <blockquote className="mt-4 line-clamp-3 leading-relaxed text-fg/90">&ldquo;{review.quote}&rdquo;</blockquote>
+        <blockquote className="mt-4 line-clamp-3 leading-relaxed text-fg/90">
+          {text.openQuote}
+          {text.quotes?.[review.name] ?? review.quote}
+          {text.closeQuote}
+        </blockquote>
         <p className="mt-4 flex items-center gap-1.5 text-sm text-muted">
-          Review from
+          {text.from}
           <img src={googlePlayMark} alt="Google Play" width={14} height={16} className="h-4 w-auto" />
         </p>
       </ReviewLink>
@@ -56,6 +63,7 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
 }
 
 export function Reviews() {
+  const { reviews: text } = useLocale().messages;
   return (
     <section id="reviews" className="relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2">
@@ -76,10 +84,10 @@ export function Reviews() {
       <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
         <Reveal>
           <h2 className="max-w-2xl font-display text-4xl font-bold tracking-tighter text-balance md:text-5xl">
-            Loved by people who watch a lot.
+            {text.heading}
           </h2>
           <p className="mt-4 max-w-[55ch] text-lg leading-relaxed text-fg/80">
-            A few words from ShowSeek users on Google Play.
+            {text.intro}
           </p>
         </Reveal>
 
@@ -93,7 +101,7 @@ export function Reviews() {
             <ReviewLink
               className="flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5"
             >
-              Read all reviews on Google Play
+              {text.readAll}
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={2} aria-hidden />
             </ReviewLink>
           </div>

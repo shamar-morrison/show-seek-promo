@@ -1,5 +1,7 @@
 // Page metadata and schema.org JSON-LD. scripts/prerender.mjs writes these into each page's static <head>.
 
+import type { Alternate } from "./i18n/locales";
+
 export const SITE_URL = "https://show-seek.app";
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path}`;
@@ -20,6 +22,10 @@ export type PageMeta = {
   /** ISO date of the last meaningful content change; becomes the sitemap's lastmod. */
   updated: string;
   jsonLd: JsonLd[];
+  /** <html lang>. Defaults to "en". */
+  lang?: string;
+  /** hreflang links to every version of the page, itself included. Only for pages that are translated. */
+  alternates?: Alternate[];
 };
 
 export type Faq = { q: string; a: string; link?: { href: string; label: string } };

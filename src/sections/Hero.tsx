@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import heroShot from "../assets/hero.webp";
 import detailShot from "../assets/hero_2.webp";
 import { StoreButtons } from "../components/StoreButtons";
+import { useLocale } from "../i18n/context";
 import { screenshotSrcSet } from "../screenshots";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -52,22 +53,23 @@ function PosterWall() {
 }
 
 export function Hero() {
+  const { hero } = useLocale().messages;
   return (
     <section id="top" className="relative overflow-hidden">
       <PosterWall />
       <div className="relative mx-auto grid min-h-[calc(100dvh-4rem)] max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-8 lg:px-8 lg:pt-16">
         <div className="max-w-2xl">
           <p className="enter text-sm font-semibold uppercase tracking-[0.2em] text-accent" style={step(0)}>
-            Movie &amp; TV tracker
+            {hero.eyebrow}
           </p>
           <h1
             className="enter mt-5 font-display text-5xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-6xl lg:text-[3.5rem] xl:text-[3.9rem]"
             style={step(1)}
           >
-            Track every show and movie in one place.
+            {hero.heading}
           </h1>
           <p className="enter mt-6 max-w-[42ch] text-lg leading-relaxed text-fg/75" style={step(2)}>
-            Episode progress, watchlists, ratings and release reminders, across every streaming service you use.
+            {hero.body}
           </p>
           <div className="enter mt-9" style={step(3)}>
             <StoreButtons place="hero" />
@@ -80,7 +82,7 @@ export function Hero() {
             srcSet={screenshotSrcSet("hero_2", detailShot)}
             // 78% of the container height (520 / 600 / up to 680px) at the screenshot's aspect ratio.
             sizes="(min-width: 1024px) 265px, (min-width: 640px) 235px, 205px"
-            alt="ShowSeek title details screen with Watch Trailer and Mark as Watched buttons"
+            alt={hero.detailAlt}
             width={720}
             height={1452}
             className="enter absolute top-[14%] right-0 h-[78%] w-auto brightness-[0.8] drop-shadow-[0_30px_60px_rgb(0_0_0/0.8)] sm:right-[2%]"
@@ -91,7 +93,7 @@ export function Hero() {
             srcSet={screenshotSrcSet("hero", heroShot)}
             // Full container height (520 / 600 / up to 680px) at the screenshot's aspect ratio.
             sizes="(min-width: 1024px) 340px, (min-width: 640px) 300px, 260px"
-            alt="ShowSeek home screen showing trending and upcoming movies"
+            alt={hero.homeAlt}
             width={720}
             height={1452}
             fetchPriority="high"

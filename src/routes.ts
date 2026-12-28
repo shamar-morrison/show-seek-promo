@@ -4,9 +4,10 @@ import { resolveEntry, watchOrders, watchPath, type WatchOrder } from "./watch";
 import { guidePath, guides, type Guide } from "./guides";
 import { absoluteUrl, breadcrumbLd, faqPageLd, howToLd, type PageMeta } from "./seo";
 import { links } from "./content";
+import { alternatesFor, translatedPage } from "./i18n/locales";
 import { legalDocs, type LegalDoc } from "./legal";
 
-// Every prerendered page and its <head>. scripts/prerender.mjs renders each path to static HTML and builds the
+// Every English page and its <head> (the translated ones are in i18n/pages.ts). scripts/prerender.mjs renders each path to static HTML and builds the
 // sitemap from this list; App.tsx sets document.title from it on client-side navigation.
 
 export const guidesIndexPath = "/guides";
@@ -20,7 +21,8 @@ const home: PageMeta = {
     "Track episodes, build watchlists, rate movies and shows, and get release reminders. ShowSeek keeps everything you watch in one place.",
   ogDescription:
     "Track your movies and shows across streaming providers. Episode progress, watchlists, ratings and release reminders.",
-  updated: "2026-11-11",
+  updated: "2026-12-28",
+  alternates: alternatesFor("home"),
   jsonLd: [
     // No aggregateRating: ratings live on Google Play, and Google's guidelines bar aggregating them from other sites.
     {
@@ -55,12 +57,14 @@ const guidesIndex: PageMeta = {
 
 function guideMeta(guide: Guide): PageMeta {
   const path = guidePath(guide.slug);
+  const translated = translatedPage(path);
   return {
     path,
     file: `guides/${guide.slug}.html`,
     title: guide.title,
     description: guide.description,
     updated: guide.updated,
+    alternates: translated && alternatesFor(translated.key),
     jsonLd: [
       howToLd({ name: guide.stepsHeading, description: guide.description, path, steps: guide.steps }),
       faqPageLd(guide.faqs),
@@ -169,7 +173,7 @@ export const pages: PageMeta[] = [
   ...legalDocs.map(legalMeta),
 ];
 
-export const pageForPath = (pathname: string) => {
+export const pageForPath = (pathname: string, from: PageMeta[] = pages) => {
   const path = pathname.replace(/\/+$/, "") || "/";
-  return pages.find((p) => p.path === path);
+  return from.find((p) => p.path === path);
 };

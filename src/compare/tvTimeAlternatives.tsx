@@ -48,7 +48,7 @@ export const apps: AltApp[] = [
     trakt: { state: "partial", text: "Import" },
     stremio: { state: "yes", text: "Direct" },
     tvTimeDetail:
-      "All four export types: the GDPR data request, TV Time Out, Liberator and Data Extractor. Show and movie ratings and custom lists come across.",
+      "All four export types: the GDPR data request, TV Time Out, Liberator and Data Extractor. Show and movie ratings, custom lists and repeat watches come across when the export has them.",
     bestFor:
       "Bringing over whichever TV Time export you saved, ratings and lists included, and tracking what you watch in Stremio without Trakt.",
     worthKnowing:
@@ -170,7 +170,7 @@ export const compareMeta = {
   h1: "The best TV Time alternatives in 2026.",
   intro:
     "TV Time shut down on July 15, 2026, and its export portal went offline with it. If you're looking for a new home for your shows, the most important question is whether the app can read the export you saved, because that's the difference between picking up where you left off and starting from zero. We compared nine apps on exactly that, plus the platforms they run on, Trakt sync and Stremio support.",
-  updated: "2026-11-11",
+  updated: "2026-12-28",
   checked: "2026-11-11",
 };
 

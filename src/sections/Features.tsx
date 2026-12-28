@@ -16,73 +16,55 @@ import moodShot from "../assets/mood_picker.webp";
 import reminderShot from "../assets/set_reminder.webp";
 import shareShot from "../assets/share_card.webp";
 import { Reveal } from "../components/Reveal";
+import { useLocale } from "../i18n/context";
+import type { FeatureId } from "../i18n/types";
 import { screenshotSrcSet } from "../screenshots";
 
 type Feature = {
-  id: string;
+  id: FeatureId;
   icon: IconSvgElement;
-  title: string;
-  body: string;
   shot: string;
   /** Base name for the srcset variants in assets/responsive. */
   shotName: string;
-  alt: string;
 };
 
+/** Their texts are in the messages (i18n/en.ts and i18n/locales). */
 const features: Feature[] = [
   {
     id: "progress",
     shotName: "watch_progress",
     icon: Tv01Icon,
-    title: "Watch progress",
-    body: "See the next episode and how far along you are in every series.",
     shot: progressShot,
-    alt: "Watch Progress screen listing shows with the next episode and a progress bar for each",
   },
   {
     id: "lists",
     shotName: "watch_lists",
     icon: Bookmark02Icon,
-    title: "Watch lists",
-    body: "Should Watch, Currently Watching, Already Watched, Favorites, plus custom lists you make.",
     shot: listsShot,
-    alt: "Watch Lists screen with Should Watch, Currently Watching and Already Watched lists",
   },
   {
     id: "shuffle",
     shotName: "shuffle",
     icon: ShuffleIcon,
-    title: "Shuffle picker",
-    body: "Can't decide? Shuffle any list and let ShowSeek pick tonight's watch.",
     shot: shuffleShot,
-    alt: "Shuffle dialog over the Should Watch list, landing on Mystic River",
   },
   {
     id: "mood",
     shotName: "mood_picker",
     icon: SmileIcon,
-    title: "Mood picker",
-    body: "Cozy, mind-bending or spooky. Find something that fits tonight.",
     shot: moodShot,
-    alt: "Mood Picker screen with Cozy, Mind-Bending, Adrenaline and Heartbreaking moods",
   },
   {
     id: "reminders",
     shotName: "set_reminder",
     icon: Notification03Icon,
-    title: "Release reminders",
-    body: "Get notified on air day or the day before a new episode.",
     shot: reminderShot,
-    alt: "Set Reminder dialog with every episode and on air day options selected",
   },
   {
     id: "share",
     shotName: "share_card",
     icon: Share08Icon,
-    title: "Share cards",
-    body: "Turn any title into a card for your story, in portrait, square or landscape.",
     shot: shareShot,
-    alt: "Share Card editor for Avengers: Endgame with note, format and style options",
   },
 ];
 
@@ -97,11 +79,11 @@ const placement = [
 ];
 
 export function Features() {
+  const text = useLocale().messages.features;
   const [active, setActive] = useState(features[0].id);
-  const current = features.find((f) => f.id === active) ?? features[0];
   const listRef = useRef<HTMLDivElement>(null);
 
-  const selectTab = (id: string) => {
+  const selectTab = (id: FeatureId) => {
     setActive(id);
     // Keep the active pill visible in the mobile scroll row (no-op on desktop, where tabs are already in view).
     // Runs from the tab change, not an effect: an effect would also fire on page load and scroll the page here.
@@ -116,22 +98,22 @@ export function Features() {
     <section id="features" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <Reveal className="mx-auto max-w-2xl text-center">
         <h2 className="font-display text-4xl font-bold tracking-tighter text-balance md:text-5xl">
-          Everything you watch, organized.
+          {text.heading}
         </h2>
         <p className="mx-auto mt-4 max-w-[52ch] text-lg leading-relaxed text-muted">
-          One library for every series you are following and every movie on your list.
+          {text.intro}
         </p>
       </Reveal>
 
       <Reveal>
         <Tabs.Root
           value={active}
-          onValueChange={(v) => selectTab(v as string)}
+          onValueChange={(v) => selectTab(v as FeatureId)}
           className="mt-14 grid grid-cols-1 gap-8 lg:mt-20 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-3 lg:items-center lg:gap-x-10 lg:gap-y-4"
         >
           <Tabs.List
             ref={listRef}
-            aria-label="ShowSeek features"
+            aria-label={text.tabs}
             className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 [scrollbar-width:none] max-lg:order-2 sm:-mx-6 sm:px-6 lg:contents"
           >
             {features.map((f, i) => (
@@ -147,9 +129,9 @@ export function Features() {
                 </span>
                 <span className="flex flex-col gap-1">
                   <span className="font-display text-base font-semibold tracking-tight whitespace-nowrap lg:text-xl">
-                    {f.title}
+                    {text.items[f.id].title}
                   </span>
-                  <span className="hidden leading-relaxed text-muted lg:block">{f.body}</span>
+                  <span className="hidden leading-relaxed text-muted lg:block">{text.items[f.id].body}</span>
                 </span>
               </Tabs.Tab>
             ))}
@@ -166,7 +148,7 @@ export function Features() {
                   srcSet={screenshotSrcSet(f.shotName, f.shot)}
                   // The phone frame is 540 / 620 / 680px tall at the screenshot's aspect ratio.
                   sizes="(min-width: 1024px) 315px, (min-width: 640px) 290px, 250px"
-                  alt={isActive ? f.alt : ""}
+                  alt={isActive ? text.items[f.id].alt : ""}
                   aria-hidden={!isActive}
                   width={720}
                   height={1564}
@@ -185,7 +167,7 @@ export function Features() {
             className="mx-auto max-w-[40ch] text-center leading-relaxed text-muted max-lg:order-3 lg:hidden"
             aria-live="polite"
           >
-            {current.body}
+            {text.items[active].body}
           </p>
         </Tabs.Root>
       </Reveal>
